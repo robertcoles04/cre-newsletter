@@ -51,7 +51,7 @@ Try it without sending anything:
 ```bash
 .venv/Scripts/python -m src.main --force --dry-run
 ```
-`--force` bypasses only the 5-6 AM ET hour check and the "already delivered today" skip (so it also re-runs a date that already has a GitHub Issue; the issue is never duplicated); `--dry-run` writes the draft file but does not create a GitHub Issue. Run the tests with `.venv/Scripts/python -m pytest`.
+`--force` bypasses only the 5 AM to midnight ET hour check and the "already delivered today" skip (so it also re-runs a date that already has a GitHub Issue; the issue is never duplicated); `--dry-run` writes the draft file but does not create a GitHub Issue. Run the tests with `.venv/Scripts/python -m pytest`.
 
 ## Running it on GitHub (one-time setup)
 1. Make the token Claude uses in CI (uses my Max subscription, no API key): run `claude setup-token` and copy the token it prints.
@@ -80,7 +80,7 @@ Site pages: home (latest issue), each issue, Archive, Glossary, About, Privacy, 
 
 Issues publish automatically around 5 to 6 AM ET when they pass the safety check; otherwise they wait as a draft for the `approved` label. To fix a published issue, edit issues/<date>.md on GitHub and commit; the site rebuilds in about 2 minutes.
 
-How the automatic publish works: after the daily run saves the draft and opens its `Draft: CRE Blurb <date>` Issue, it starts the "Publish CRE Blurb" workflow for that Issue. That runs the same safety check as the `approved` label. If it passes, the issue goes live, and GitHub comments "Published automatically: <link>" on the Issue and closes it. If it fails, GitHub comments "Not auto-published: <reasons>" and leaves the Issue open. These are AI-written issues going live without a human read first, so read each one afterwards. (GitHub's scheduled runs can start late, sometimes by 6 to 7 hours, so "5 to 6 AM" is approximate. daily.yml therefore has backup cron times at 09:13, 09:43, 10:13, 10:43, 11:13 and 11:43 UTC; the 5 AM to 5:59 PM ET gate and the already-delivered check keep it to one issue a day. GitHub can still delay or skip any of them; `gh workflow run daily.yml` starts one by hand.)
+How the automatic publish works: after the daily run saves the draft and opens its `Draft: CRE Blurb <date>` Issue, it starts the "Publish CRE Blurb" workflow for that Issue. That runs the same safety check as the `approved` label. If it passes, the issue goes live, and GitHub comments "Published automatically: <link>" on the Issue and closes it. If it fails, GitHub comments "Not auto-published: <reasons>" and leaves the Issue open. These are AI-written issues going live without a human read first, so read each one afterwards. (GitHub's scheduled runs can start late, sometimes by 12 to 14 hours, so "5 to 6 AM" is approximate. daily.yml therefore has backup cron times at 09:13, 09:43, 10:13, 10:43, 11:13 and 11:43 UTC; the 5 AM to 11:59 PM ET gate and the already-delivered check keep it to one issue a day. GitHub can still delay or skip any of them; `gh workflow run daily.yml` starts one by hand.)
 
 To publish a draft that was not auto-published:
 1. Open the `Draft: CRE Blurb <date>` Issue and read the comment. Fix `issues/<date>.md` on github.com (the pencil icon) and save.

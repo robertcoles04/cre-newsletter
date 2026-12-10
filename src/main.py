@@ -35,9 +35,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 COLLECT_HOURS = 78  # store keeps everything; the fact sheet applies the day's lookback
 CHART_DAYS = 45
 # Cron fires at 09:07 and 10:07 UTC (5-6 AM ET) plus backups at 09:13-11:43 UTC, but GitHub
-# often starts scheduled runs hours late. Accept any start from 5 AM to 5:59 PM ET; the already-delivered check
-# keeps it to one issue per day.
-GATE_HOURS = range(5, 18)
+# often starts scheduled runs hours late (12 to 14 hours by Dec 2026). Accept any start from 5 AM to
+# 11:59 PM ET so a late run still delivers that day; the already-delivered check keeps it to one issue per day.
+GATE_HOURS = range(5, 24)
 CHART_LINE = re.compile(r"^[ \t]*!\[Chart of the Day\]\([^)\n]*\)[ \t]*\n?", re.M)
 STRAY_BRACES = re.compile(r"\{\{.*?\}\}|\{\{|\}\}", re.S)
 
@@ -634,7 +634,7 @@ def run(args, *, client=None, claude=llm.run_claude, gh=deliver_mod.run_gh, now=
         repo_root=REPO_ROOT) -> int:
     now = (now or datetime.now(ET)).astimezone(ET)
     if not args.force and not args.date and now.hour not in GATE_HOURS:
-        print(f"Not 5-6 AM ET (it is {now:%H:%M}); skipping. Use --force to run anyway.")
+        print(f"Outside 5 AM to midnight ET (it is {now:%H:%M}); skipping. Use --force to run anyway.")
         return 0
     run_date = date.fromisoformat(args.date) if args.date else now.date()
 
@@ -719,7 +719,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Draft the daily CRE Blurb issue.")
     p.add_argument("--date", help="run date YYYY-MM-DD (skips the 5 AM gate)")
     p.add_argument("--dry-run", action="store_true", help="write the file, skip the GitHub Issue")
-    p.add_argument("--force", action="store_true", help="ignore the 5-6 AM ET hour check and the already-delivered skip")
+    p.add_argument("--force", action="store_true", help="ignore the 5 AM to midnight ET hour check and the already-delivered skip")
     p.add_argument("--db", default=str(REPO_ROOT / "cre.db"))
     return run(p.parse_args(argv))
 

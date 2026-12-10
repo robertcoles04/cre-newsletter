@@ -79,8 +79,8 @@ def run(tmp_path, claude=good_claude, now=NOW_5AM, gh=lambda a: "x/1", **kw):
     return code, tmp_path / "issues" / f"{D.isoformat()}.md"
 
 
-def test_gate_skips_before_5am_and_after_5pm(tmp_path, fakes):
-    for hour in (4, 18):
+def test_gate_skips_after_midnight_and_before_5am(tmp_path, fakes):
+    for hour in (0, 4):
         code, path = run(tmp_path, now=datetime(2026, 10, 6, hour, 0, tzinfo=ET))
         assert code == 0 and not path.exists()
 
@@ -91,8 +91,8 @@ def test_gate_bypassed_by_force_and_date(tmp_path, fakes):
 
 
 def test_gate_runs_when_github_starts_the_cron_late(tmp_path, fakes):
-    # GitHub often starts scheduled runs hours late; a 9 AM or 5 PM start still drafts.
-    for hour in (9, 17):
+    # GitHub often starts scheduled runs 12+ hours late; any start up to 11 PM ET still drafts.
+    for hour in (9, 17, 20, 23):
         code, path = run(tmp_path, now=datetime(2026, 10, 6, hour, 7, tzinfo=ET))
         assert code == 0 and path.exists()
         path.unlink()
