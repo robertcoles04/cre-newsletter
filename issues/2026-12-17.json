@@ -9,7 +9,7 @@
     "DGS30": "2026-12-16",
     "DGS5": "2026-12-16",
     "HY_OAS": "2026-12-16",
-    "MORTGAGE30US": "2026-12-10",
+    "MORTGAGE30US": "2026-12-17",
     "REIT": "2026-12-16",
     "SOFR": "2026-12-16",
     "VNQ": "2026-12-16"
@@ -39,7 +39,7 @@
       "width": 800
     },
     "mortgage": {
-      "alt": "Line chart of the 30-year mortgage rate over the last six months, from 6.47% on Jun 18 to 7.23% on Dec 10.",
+      "alt": "Line chart of the 30-year mortgage rate over the last six months, from 6.49% on Jun 25 to 7.15% on Dec 17.",
       "height": 260,
       "width": 360
     },
@@ -124,9 +124,9 @@
     "HY_OAS_CHG": "-2 bps",
     "HY_OAS_DATE": "2026-12-16",
     "KALSHI_HOLD": "16.2%",
-    "MORTGAGE30US": "7.23%",
-    "MORTGAGE30US_ASOF": "Dec 10",
-    "MORTGAGE30US_CHG": "+2 bps",
+    "MORTGAGE30US": "7.15%",
+    "MORTGAGE30US_ASOF": "Dec 17",
+    "MORTGAGE30US_CHG": "-8 bps",
     "MOVER_DOWN_NOTE": "No company-specific news today; it may have moved with other office REITs.",
     "MOVER_UP_NOTE": "No company-specific news today; it may have moved with other data center REITs.",
     "RATES_ASOF": "Dec 16",
